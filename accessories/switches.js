@@ -19,7 +19,9 @@ module.exports = homebridge => {
     }
 
     get category() {
-      return Accessory.Categories.SWITCH
+      // Fallback: Verwende 1 = OTHER, falls SWITCH nicht vorhanden ist
+      const category = Accessory?.Categories?.SWITCH ?? Accessory?.Categories?.OTHER ?? 1
+      return category
     }
   }
 
