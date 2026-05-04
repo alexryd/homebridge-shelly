@@ -2,10 +2,16 @@ const { handleFailedRequest } = require('../util/error-handlers')
 
 module.exports = homebridge => {
   const Accessory = homebridge.hap.Accessory
+  const Categories = homebridge.hap.Categories || Accessory.Categories
   const Characteristic = homebridge.hap.Characteristic
   const PlatformAccessory = homebridge.platformAccessory
   const Service = homebridge.hap.Service
   const uuid = homebridge.hap.uuid
+
+  // Homebridge 2 exposes accessory categories directly on hap.Categories.
+  if (!Accessory.Categories) {
+    Accessory.Categories = Categories
+  }
 
   const PowerMeterAbility = require('../abilities/power-meter')(homebridge)
 
@@ -52,7 +58,7 @@ module.exports = homebridge => {
      */
     get category() {
       // subclasses should override this
-      return Accessory.Categories.OTHER
+      return Categories.OTHER
     }
 
     /**
