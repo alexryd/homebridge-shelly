@@ -1,5 +1,5 @@
 const express = require('express')
-const shellies = require('shellies')
+const shellies = require('@tritter/shellies')
 
 module.exports = (platform, config, log) => {
   const api = express()
@@ -17,7 +17,7 @@ module.exports = (platform, config, log) => {
       name: device.name,
       modelName: device.modelName,
       online: device.online,
-      lastSeen: lastSeen,
+      lastSeen,
       unknown: shellies.isUnknownDevice(device),
       excluded: !platform.deviceWrappers.has(device),
     }
